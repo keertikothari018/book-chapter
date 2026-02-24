@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', cursive;
+    background: url("background.jpg") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Envelope */
+.envelope-container {
+    position: relative;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.envelope {
+    width: 260px;
+    height: 170px;
+    background: #ff8fa3;
+    border-radius: 6px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    position: relative;
+}
+
+/* Flap */
+.flap {
+    position: absolute;
+    top: -85px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-bottom: 85px solid #ff6f91;
+    transition: transform 0.6s ease;
+    transform-origin: bottom;
+}
+
+.open .flap {
+    transform: rotateX(180deg);
+}
+
+/* Letter */
+.letter {
+    position: fixed;
+    width: 70%;
+    max-width: 600px;
+    max-height: 80vh;
+    background: #fffaf7;
+    padding: 30px;
+    border-radius: 15px;
+    overflow-y: auto;
+    line-height: 1.6;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+
+    opacity: 0;
+    transform: scale(0.7);
+    pointer-events: none;
+    transition: all 0.5s ease;
+    z-index: 5;
+}
+
+.letter.show {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.letter h2 {
+    color: #ff6f91;
+    text-align: center;
+}
+
+/* Close button */
+.close-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 20px;
+    border: none;
+    background: #ff8fa3;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    color: #ff6f91;
+    animation: floatUp 3s linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-300px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope-container" id="envelopeBox" onclick="openLetter()">
+    <div class="flap"></div>
+    <div class="envelope">Click Here 💌</div>
+</div>
+
+<div class="letter" id="letter">
+    <h2>My dear love,</h2>
+
+    <p>Surprise!! hehehehe :)</p>
+
+    <p>
+    I want you to know that I really love you very much and I truly appreciate each and everything you do just to see me smile. You always put in efforts to make me happy and sometimes I feel I don't do anything for you in return which makes me really sad and guilty and today, I want to apologise to you for that. I am genuinely sorry love &lt;3
+    </p>
+
+    <p>
+    Hum dono ko nahi pata ki future mei kya likha hai but jaane kyu dil jaanta hai, tu hai toh I'll be alright love! We have been through good and bad times, and so many ups and downs together in our journey and I believe that we will continue to get through everything together.
+    </p>
+
+    <p>
+    Whenever I see you smile, my heart lights up like a bulb. I dream to see you happy always and it is something I pray for at every temple, to every god.
+    </p>
+
+    <p>
+    Always be happy baby, be mine forever and remember that my love for you is deeper than the amount of water in the ocean and the number of stars in the galaxy!
+    </p>
+
+    <p>
+    I really really love you my Puccchiiiii &lt;3
+    </p>
+
+    <p><b>Aapki gudiya,<br>Kittu patuti</b></p>
+
+    <button class="close-btn" onclick="closeLetter()">Close</button>
+</div>
+
+<!-- Audio -->
+<audio id="music" preload="auto">
+    <source src="soniyo.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openLetter() {
+    // Show letter
+    document.getElementById("letter").classList.add("show");
+
+    // Open flap
+    document.getElementById("envelopeBox").classList.add("open");
+
+    // Hide envelope after animation
+    setTimeout(() => {
+        document.getElementById("envelopeBox").style.display = "none";
+    }, 600);
+
+    // Play music (force reload to ensure play)
+    var music = document.getElementById("music");
+    music.currentTime = 0;
+    music.play().catch(function(e){
+        console.log("Audio failed:", e);
+    });
+
+    createHearts();
+}
+
+function closeLetter() {
+    document.getElementById("letter").classList.remove("show");
+}
+
+function createHearts() {
+    for (let i = 0; i < 15; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = (window.innerWidth/2 + (Math.random()*200 - 100)) + "px";
+        heart.style.top = (window.innerHeight/2) + "px";
+        heart.style.fontSize = (15 + Math.random()*20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
